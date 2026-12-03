@@ -1,60 +1,60 @@
-let tareas = [];
-let contadorId = 0;
+let tasks = [];
+let idCounter = 0;
 
 
-function crearTarea(titulo, prioridad) {
-	contadorId++;
+function createTask(title, priority) {
+	idCounter++;
 	return {
-		id: contadorId,
-		titulo: titulo,
-		prioridad: prioridad,
-		estado: "pendiente"
+		id: idCounter,
+		title: title,
+		priority: priority,
+		status: "todo"
 	}
 }
 
-function renderizarTablero() {
-	// <div id="lista-pendiente"> </div>
-	document.querySelector("#lista-pendiente").innerHTML = ""; 
-	document.querySelector("#lista-progreso").innerHTML = ""; 
-	document.querySelector("#lista-hecho").innerHTML = ""; 
+function renderBoard() {
+	// <div id="list-todo"> </div>
+	document.querySelector("#list-todo").innerHTML = ""; 
+	document.querySelector("#list-doing").innerHTML = ""; 
+	document.querySelector("#list-done").innerHTML = ""; 
 
-	tareas.forEach(() => {
-		const columna = document.querySelector(`#lista-${tarea.estado}`);
-		columna.appendChild(crearTarjetaHTML(tarea))
+	tasks.forEach(() => {
+		const column = document.querySelector(`#list-${task.status}`);
+		column.appendChild(createCardElement(task))
 	})
 
-	actualizarContador()
+	updateCounter()
 }
 
-function actualizarContador() {
-	const pendientes = tareas.filter((t) => {return t.estado !== "hecho"}).length
-	document.querySelector("#contador-pendientes").textContent = `${pendientes} tarea${pendientes === 1 ? "" : "s"}`
+function updateCounter() {
+	const pending = tasks.filter((t) => {return t.status !== "done"}).length
+	document.querySelector("#pending-count").textContent = `${pending} pending task${pending === 1 ? "" : "s"}`
 }
 
-function crearTarjetaHTML(tarea) {
-	const tarjeta = document.createElement("div");
-	tarjeta.classList.add("tarjeta");
-	tarjeta.dataset.prioridad = tarea.prioridad;
-	tarjeta.dataset.id = tarea.id;
+function createCardElement(task) {
+	const card = document.createElement("div");
+	card.classList.add("card");
+	card.dataset.priority = task.priority;
+	card.dataset.id = task.id;
 
-	const titulo = document.createElement("p");
-	titulo.textContent = tarea.titulo;
+	const title = document.createElement("p");
+	title.textContent = task.title;
 	
-	const acciones = document.createElement("div");
-	acciones.classList.add("acciones");
+	const actions = document.createElement("div");
+	actions.classList.add("actions");
 
-	const btnAvanzar = document.createElement("button");
-	btnAvanzar.textContent = "Avanzar ->";
-	btnAvanzar.classList.add("btn-avanzar");
+	const btnAdvance = document.createElement("button");
+	btnAdvance.textContent = "Advance ->";
+	btnAdvance.classList.add("btn-advance");
 
-	const btnEliminar = document.createElement("button");
-	btnEliminar.textContent = "Eliminar X";
-	btnEliminar.classList.add("btn-eliminar");
+	const btnDelete = document.createElement("button");
+	btnDelete.textContent = "Delete X";
+	btnDelete.classList.add("btn-delete");
 
-	acciones.appendChild(btnAvanzar);
-	acciones.appendChild(btnEliminar);
-	tarjeta.appendChild(titulo);
-	tarjeta.appendChild(acciones);
+	actions.appendChild(btnAdvance);
+	actions.appendChild(btnDelete);
+	card.appendChild(title);
+	card.appendChild(actions);
 
-	return tarjeta;
+	return card;
 }

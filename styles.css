@@ -7,13 +7,13 @@
 	--sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-#tablero {
+#board {
 	display: flex;
 	gap: 1em;
 	align-items: flex-start;
 }
 
-.columna {
+.column {
 	flex: 1;
 	background-color: var(--color-superficie);
 	border-radius: var(--radio);
@@ -21,14 +21,14 @@
 	min-height: 200px;
 }
 
-.lista-tarjetas {
+.card-list {
 	display: flex;
 	flex-direction: column;
 	gap: 0.6em;
 	margin-top: 0.75rem;
 }
 
-.tarjeta {
+.card {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -39,18 +39,18 @@
 	box-shadow: var(--sombra);
 }
 
-.tarjeta[data-prioridad="alta"]{ border-left: #d9483d; }
-.tarjeta[data-prioridad="media"]{ border-left: #e0a72e; }
-.tarjeta[data-prioridad="baja"]{ border-left: #48a830; }
+.card[data-priority="high"]{ border-left: #d9483d; }
+.card[data-priority="medium"]{ border-left: #e0a72e; }
+.card[data-priority="low"]{ border-left: #48a830; }
 
-.tarjeta .acciones{
+.card .actions{
 	display: flex;
 	justify-content: flex-end;
 	gap: 0.85;
 }
 
 @media(max-width: 700px){
-	#tablero{
+	#board{
 		flex-direction: column;
 	}
 }
